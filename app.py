@@ -57,7 +57,7 @@ def init_db():
                     for show_time in ["10:30 AM","02:15 PM","06:30 PM","09:45 PM"]:
                         conn.execute("INSERT INTO shows(movie_id,theatre,show_date,show_time) VALUES(?,?,?,?)",
                                      (movie_id,theatre,today,show_time))
-
+init_db()
 @app.route("/")
 def index():
     with db() as conn:
