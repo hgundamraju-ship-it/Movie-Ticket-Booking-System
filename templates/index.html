@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Movies · CineBook{% endblock %}{% block content %}
+<section class="hero"><div><p class="eyebrow">NOW SHOWING</p><h1>Big stories.<br><em>Big screen.</em></h1><p>Find your movie, pick your seats and book your next cinema experience.</p><a class="button" href="#movies">Explore Movies</a></div><div class="hero-art">🎬</div></section>
+<div class="section-head" id="movies"><div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>Movies in theatres</h2></div><span class="muted">{{ movies|length }} movies available</span></div>
+<div class="movie-grid">{% for m in movies %}<article class="movie-card"><img src="{{ m.poster }}" alt="{{ m.title }} poster" onerror="this.src='https://placehold.co/600x800/172033/ffffff?text=Movie'"><div class="movie-info"><div class="tags"><span>{{ m.language }}</span><span>★ {{ m.rating }}</span></div><h3>{{ m.title }}</h3><p>{{ m.genre }} · {{ m.duration }}</p><a class="button full" href="{{ url_for('movie_detail',movie_id=m.id) }}">Book Tickets</a></div></article>{% endfor %}</div>
+{% endblock %}

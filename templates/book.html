@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Choose Seats · CineBook{% endblock %}{% block content %}
+<a class="back" href="{{ url_for('movie_detail',movie_id=show.movie_id) }}">← Back to movie</a><div class="section-head"><div><p class="eyebrow">RESERVE YOUR SEATS</p><h1>{{ show.title }}</h1><p class="muted">{{ show.theatre }} · {{ show.show_date }} · {{ show.show_time }}</p></div><div class="price">₹{{ "%.0f"|format(ticket_price) }} <small>per ticket</small></div></div>
+<div class="booking-layout"><section class="card seat-panel"><div class="screen">SCREEN THIS WAY</div><div class="seat-legend"><span><i class="seat-demo available"></i> Available</span><span><i class="seat-demo selected"></i> Selected</span><span><i class="seat-demo sold"></i> Booked</span></div>
+<form method="post" id="booking-form"><div class="seat-map">{% for row in seat_rows %}<div class="seat-row"><b>{{ row }}</b>{% for n in range(1,11) %}{% set seat=row ~ n %}<label class="seat {% if seat in booked %}sold{% endif %}"><input type="checkbox" name="seats" value="{{ seat }}" {% if seat in booked %}disabled{% endif %}><span>{{ n }}</span></label>{% endfor %}</div>{% endfor %}</div>
+<div class="customer-fields"><label>Your name<input name="customer_name" required maxlength="100" placeholder="Full name"></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"></label></div>
+<div class="checkout"><div><span id="seat-count">0 tickets</span><strong id="total">₹0</strong></div><button class="button" type="submit">Confirm Booking</button></div></form></section>
+<aside class="card booking-note"><h3>Booking summary</h3><p>{{ show.title }}</p><p>{{ show.theatre }}</p><p>{{ show.show_date }} · {{ show.show_time }}</p><hr><p>Ticket price <b>₹{{ "%.0f"|format(ticket_price) }}</b></p><p class="muted">Choose up to 10 seats. Payment is not collected in this demo.</p></aside></div>
+<script>
+const price={{ ticket_price|tojson }}, boxes=[...document.querySelectorAll('input[name="seats"]')];
+function update(){const selected=boxes.filter(x=>x.checked);document.getElementById('seat-count').textContent=selected.length+' ticket(s)';document.getElementById('total').textContent='₹'+(selected.length*price).toFixed(2);boxes.forEach(x=>{if(!x.disabled)x.parentElement.classList.toggle('chosen',x.checked)});}
+boxes.forEach(x=>x.addEventListener('change',()=>{if(boxes.filter(b=>b.checked).length>10){x.checked=false;alert('Maximum 10 seats per booking.')}update()}));update();
+</script>{% endblock %}
